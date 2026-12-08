@@ -67,7 +67,7 @@ Search uses the first provider that's set, in the order in the table. If none is
 
 1. In @BotFather, open your bot's settings and turn on **Threaded Mode**.
 2. Open a private chat with the bot and send `/login <your password>`.
-3. The bot deletes the topic and creates new two ones:
+3. The bot deletes the topic and creates two new ones:
    - **Settings:** the control panel. Messages you type here are only used to change settings, then deleted.
    - **Main:** start chatting here. You can create more topics; each is its own conversation.
 
@@ -129,7 +129,7 @@ Edit the copies in `workspace/prompts/`, not the ones in `default/`. To start ov
 Back up `bot_data.pkl` and `workspace/` if you care about them.
 
 ## AI usage
-AI was used for bash scripts, yaml, bolierplate, debugging, and learning how Telegram API works
+AI was used for bash scripts, yaml, boilerplate, debugging, and learning how Telegram API works
 
 ## Security notes
 
