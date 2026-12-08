@@ -1,0 +1,14 @@
+# Everything starting with a dot: .env, .venv, .old, .old_data, .internal_notes, ...
+.*
+# ...except these two (! means "don't ignore")
+!.gitignore
+!default/.env
+
+# Your own data and settings (new installs get theirs from default/)
+# The leading / means "only in this folder", so default/config.yaml is still committed
+/config.yaml
+/bot_data.pkl
+/workspace/
+
+# Python's compiled files
+__pycache__/

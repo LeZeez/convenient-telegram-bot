@@ -1,0 +1,14 @@
+python-telegram-bot[job-queue]==22.8
+telegramify-markdown==1.4.4
+pydantic-ai-slim[openai,duckduckgo,web-fetch]==2.79.0
+pydantic-ai-harness==0.79.0
+openai==3.60.0
+pydantic==2.14.4
+ruamel.yaml==0.19.1
+python-dotenv==1.2.4
+pillow==13.0.0
+requests==2.34.2
+
+# Optional search providers: uncomment the one whose key you set in .env
+# pydantic-ai-harness[exa]==0.79.0
+# pydantic-ai-harness[youdotcom]==0.79.0

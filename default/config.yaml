@@ -1,0 +1,53 @@
+# ===== MAIN =====
+# Everything above ADVANCED is read again on every message: no restart needed.
+base_url: https://api.openai.com/v1   # any OpenAI-compatible server; also set in the Settings panel
+model: gpt-6.2-astra   # also set in the Settings panel
+max_tokens: 32768
+timezone: ""            # IANA name like Europe/Berlin; left empty, it is detected on first run
+vision: true            # send photos to the model; also toggled in the Settings panel
+
+tools:                  # on/off switches for what the model can use
+  shell: true
+  filesystem: true
+  web_search: true
+  web_fetch: true
+  reminders: true
+  send_document: true   # needs filesystem: true
+
+reminders:
+  attempts: 5                 # how many times one reminder is sent
+  repeat_minutes: 10          # wait between repeats
+  ai_timeout_seconds: 60      # then fall back to the plain Yes/No message
+  missed_delay_seconds: 5     # reminders missed while the bot was off fire this long after startup
+  prompt: "[Reminder due: {{text}}. Remind the user in one short message. The more you reach the max attempts ({{max}}), start begging, use all caps, and write longer messages. This is message {{attempt}} of {{max}}.]"
+
+prompts:                # the three files live in <workspace>/prompts, copied from <defaults> if missing (restart after renaming)
+  main: MAIN.md
+  tone: TONE.md
+  memory: MEMORY.md
+  vision_off: "[Image not shown: vision is turned off in settings]"
+  login: "Login with: /login [password]"
+
+# ===== ADVANCED =====
+# read once at startup, restart the bot after changing.
+paths:
+  pickle: bot_data.pkl
+  workspace: workspace
+  defaults: default
+
+retries:
+  network_attempts: 3         # Telegram requests, on a connection hiccup
+  network_wait_seconds: 1
+
+timeouts:                     # seconds
+  telegram: 20                # connect, read, and write
+  list_models: 10
+  test_vision: 30
+  web_search: 20
+
+timing:
+  album_quiet_seconds: 1.0    # wait this long after the last photo of an album before answering
+  typing_renew_seconds: 4
+
+shell:
+  denied_commands: [rm, rmdir, mkfs, dd, format, shutdown, reboot, halt, poweroff, init]
